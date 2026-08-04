@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>波希米亚丑闻 · A Scandal in Bohemia — 像素舞台话剧</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%237a3232'/><rect x='0' y='6' width='16' height='10' fill='%233a2418'/><rect x='6' y='8' width='4' height='8' fill='%23e8c56a'/></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <div id="stage-wrap">
+    <canvas id="stage-canvas"></canvas>
+  </div>
+
+  <!-- 底部居中台词框 -->
+  <div id="dialogue" class="hidden">
+    <div id="dial-speaker"></div>
+    <div id="dial-text"></div>
+  </div>
+
+  <!-- 信笺覆盖层 -->
+  <div id="letter-overlay" class="hidden">
+    <div id="letter-panel">
+      <div id="letter-title"></div>
+      <div id="letter-body"></div>
+    </div>
+  </div>
+
+  <!-- 开场标题 -->
+  <div id="title-screen">
+    <div id="title-logo">波希米亚丑闻</div>
+    <div id="title-sub">像素舞台话剧 · A SCANDAL IN BOHEMIA</div>
+    <div id="title-music">Music: Kevin MacLeod (incompetech.com) · CC-BY 3.0</div>
+    <div id="title-hint">点击开始 · CLICK TO BEGIN</div>
+  </div>
+
+  <!-- 幕间卡 -->
+  <div id="act-card" class="hidden">
+    <div id="act-title"></div>
+    <div id="act-sub"></div>
+    <div id="act-hint">点击继续 · CLICK TO CONTINUE</div>
+  </div>
+
+  <!-- 终幕卡 -->
+  <div id="end-card" class="hidden">
+    <div id="end-title">剧 终</div>
+    <div id="end-sub">THE END</div>
+    <div id="end-hint">按 R 重播 · PRESS R TO REPLAY</div>
+  </div>
+
+  <!-- 控制条 -->
+  <div id="controls">
+    <button id="btn-lang" title="语言 / Language">中文</button>
+    <button id="btn-auto" title="自动播放 / Auto">自动 ▶</button>
+    <button id="btn-sound" title="音效 / Sound">音效 ▶</button>
+    <button id="btn-restart" title="重播 / Replay">重播 ↺</button>
+  </div>
+
+  <div id="hint" class="hidden">点击 / 空格 继续 · CLICK / SPACE</div>
+
+  <div id="fade"></div>
+  <div id="loading">加载中 · LOADING...</div>
+</div>
+
+<script src="lib/three.min.js"></script>
+<script src="js/play.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/stage.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

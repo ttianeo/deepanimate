@@ -1,0 +1,233 @@
+@font-face {
+  font-family: 'PressStart2P';
+  src: url('../fonts/PressStart2P.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'FusionPixel';
+  src: url('../fonts/FusionPixel12pxZhHans.otf') format('opentype');
+  font-display: swap;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: #0b0709;
+  font-family: 'FusionPixel', 'PressStart2P', monospace;
+  color: #efe8da;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#stage-wrap {
+  position: fixed; inset: 0;
+  background: #0b0709;
+}
+#stage-canvas {
+  width: 100vw; height: 100vh;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  cursor: pointer;
+}
+
+.hidden { display: none !important; }
+
+/* ---------- 底部台词框 ---------- */
+#dialogue {
+  position: fixed;
+  left: 50%; bottom: 3.2vh;
+  transform: translateX(-50%);
+  width: min(88vw, 1100px);
+  padding: 14px 26px 16px;
+  background: rgba(10, 8, 12, 0.88);
+  border: 3px solid #4a3b2f;
+  outline: 2px solid #17100c;
+  box-shadow: 0 6px 0 rgba(0,0,0,.45), inset 0 0 40px rgba(0,0,0,.5);
+  text-align: center;
+  z-index: 30;
+}
+#dial-speaker {
+  font-size: 15px;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  line-height: 1.6;
+  text-shadow: 2px 2px 0 rgba(0,0,0,.8);
+}
+#dial-speaker::before { content: "▼ "; font-size: 10px; opacity: .6; }
+#dial-text {
+  font-size: clamp(14px, 2.1vw, 22px);
+  line-height: 1.9;
+  text-shadow: 2px 2px 0 rgba(0,0,0,.85);
+  word-break: break-word;
+}
+#dial-text.dir {
+  font-size: clamp(13px, 1.7vw, 18px);
+  color: #b7aa96;
+}
+#dial-text.dir::before { content: "〔"; opacity: .7; }
+#dial-text.dir::after { content: "〕"; opacity: .7; }
+body.lang-en #dial-speaker { font-family: 'PressStart2P'; font-size: 11px; letter-spacing: 0; }
+body.lang-en #dial-text { font-family: 'PressStart2P'; font-size: clamp(10px, 1.45vw, 15px); line-height: 2.1; }
+body.lang-en #dial-text.dir { font-size: clamp(9px, 1.2vw, 13px); }
+
+/* ---------- 信笺 ---------- */
+#letter-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.6);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 40;
+}
+#letter-panel {
+  width: min(86vw, 680px);
+  max-height: 72vh;
+  overflow-y: auto;
+  background: #e9dcc3;
+  color: #2c2115;
+  border: 4px solid #8a6b3f;
+  outline: 3px solid #17100c;
+  padding: 26px 30px 24px;
+  box-shadow: 0 10px 0 rgba(0,0,0,.5);
+  text-align: center;
+}
+#letter-title {
+  font-size: 17px;
+  color: #6d4f24;
+  margin-bottom: 16px;
+  letter-spacing: 2px;
+}
+#letter-body {
+  font-size: clamp(13px, 1.8vw, 18px);
+  line-height: 2.0;
+  text-align: left;
+  font-family: 'FusionPixel', monospace;
+  white-space: pre-wrap;
+}
+body.lang-en #letter-title { font-family: 'PressStart2P'; font-size: 12px; letter-spacing: 0; }
+body.lang-en #letter-body { font-family: 'PressStart2P'; font-size: clamp(9px, 1.3vw, 13px); line-height: 2.2; }
+#letter-panel::-webkit-scrollbar { width: 10px; }
+#letter-panel::-webkit-scrollbar-thumb { background: #8a6b3f; }
+
+/* ---------- 标题 / 幕间 / 终幕 ---------- */
+#title-screen, #act-card, #end-card {
+  position: fixed; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  z-index: 50;
+  background: radial-gradient(ellipse at center, rgba(20,12,16,.35) 0%, rgba(5,3,6,.82) 100%);
+  cursor: pointer;
+}
+#title-logo {
+  font-size: clamp(28px, 6vw, 64px);
+  color: #e8c56a;
+  text-shadow: 0 4px 0 #5a3c14, 0 8px 0 rgba(0,0,0,.6);
+  letter-spacing: 6px;
+  margin-bottom: 18px;
+}
+#title-sub {
+  font-size: clamp(11px, 1.6vw, 16px);
+  color: #b9a583;
+  letter-spacing: 3px;
+}
+#title-music {
+  margin-top: 14px;
+  font-size: clamp(8px, 1.1vw, 11px);
+  color: #6d5f4a;
+  letter-spacing: 1px;
+}
+body.lang-en #title-music { font-family: 'PressStart2P'; font-size: clamp(6px, 0.9vw, 9px); }
+#title-hint, #act-hint, #end-hint {
+  margin-top: 44px;
+  font-size: clamp(10px, 1.5vw, 15px);
+  color: #d8c9ae;
+  animation: blink 1.2s steps(2) infinite;
+}
+@keyframes blink { 50% { opacity: .25; } }
+#act-title {
+  font-size: clamp(24px, 5vw, 52px);
+  color: #d8c9ae;
+  letter-spacing: 5px;
+  text-shadow: 0 4px 0 rgba(0,0,0,.7);
+}
+#act-sub { margin-top: 16px; font-size: clamp(11px, 1.6vw, 16px); color: #8f7f63; letter-spacing: 2px; }
+#end-title {
+  font-size: clamp(36px, 8vw, 84px);
+  color: #e8c56a;
+  letter-spacing: 16px;
+  text-shadow: 0 5px 0 #5a3c14, 0 10px 0 rgba(0,0,0,.6);
+}
+#end-sub { margin-top: 20px; font-size: clamp(12px, 1.8vw, 18px); color: #b9a583; letter-spacing: 4px; }
+body.lang-en #title-logo, body.lang-en #act-title, body.lang-en #end-title { font-family: 'PressStart2P'; letter-spacing: 2px; }
+
+/* ---------- 谢幕 ---------- */
+#curtain-call {
+  position: fixed;
+  left: 50%; top: 20%;
+  transform: translateX(-50%);
+  font-size: clamp(22px, 4.5vw, 44px);
+  color: #e8c56a;
+  letter-spacing: 12px;
+  text-shadow: 0 3px 0 #5a3c14, 0 7px 0 rgba(0,0,0,.6);
+  z-index: 45;
+  pointer-events: none;
+  animation: blink 2.2s steps(2) infinite;
+}
+body.lang-en #curtain-call { font-family: 'PressStart2P'; letter-spacing: 4px; }
+
+/* ---------- 控制条 ---------- */
+#controls {
+  position: fixed;
+  top: 12px; right: 12px;
+  display: flex; gap: 8px;
+  z-index: 60;
+}
+#controls button {
+  font-family: inherit;
+  font-size: 12px;
+  color: #d8c9ae;
+  background: rgba(12,9,14,.85);
+  border: 2px solid #4a3b2f;
+  padding: 8px 12px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(0,0,0,.5);
+  transition: background .15s;
+}
+#controls button:hover { background: #2a1f16; }
+#controls button.off { opacity: .45; }
+body.lang-en #controls button { font-family: 'PressStart2P'; font-size: 9px; }
+
+/* ---------- 提示 ---------- */
+#hint {
+  position: fixed;
+  left: 50%; bottom: 1.4vh;
+  transform: translateX(-50%);
+  font-size: clamp(9px, 1.3vw, 13px);
+  color: #8f7f63;
+  letter-spacing: 2px;
+  z-index: 25;
+  animation: blink 1.4s steps(2) infinite;
+  text-shadow: 1px 1px 0 rgba(0,0,0,.8);
+}
+
+/* ---------- 过渡 ---------- */
+#fade {
+  position: fixed; inset: 0;
+  background: #070409;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 80;
+  transition: opacity .55s ease;
+}
+#fade.on { opacity: 1; }
+
+#loading {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; letter-spacing: 3px;
+  color: #b9a583;
+  background: #0b0709;
+  z-index: 90;
+}
