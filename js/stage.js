@@ -139,40 +139,32 @@ const Stage = (() => {
     }
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texFor(key), transparent: true, depthWrite: false }));
     sprite.material.opacity = 0;
-    // 脚下投影
+    scene.add(sprite);
+    // 脚下投影(独立对象, 不受父 scale 影响)
     const shadow = new THREE.Sprite(new THREE.SpriteMaterial({ map: SPR.MISC.shadow, transparent: true, depthWrite: false, opacity: 0.5 }));
     shadow.scale.set(h * 1.05, h * 0.17, 1);
-    shadow.position.set(0, 0.03, 0);
-    sprite.add(shadow);
-    // 地面聚光光斑(说话时亮起)
-    const spotGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: SPR.MISC.glow, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.08 }));
-    spotGlow.scale.set(h * 1.35, h * 0.28, 1);
-    spotGlow.position.set(0, 0.05, 0);
-    sprite.add(spotGlow);
-    // 说话光晕(柔和)
-    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: SPR.MISC.glow, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
-    glow.scale.set(h * 1.2, h * 1.2, 1);
-    glow.material.color.setHex(opts.color || 0xffe0a0);
-    glow.material.opacity = 0;
-    sprite.add(glow);
-    glow.position.z = 0.04;
-    glow.visible = false;
-    scene.add(sprite);
+    shadow.position.set(x, 0.03, z);
+    scene.add(shadow);
+    // 地面聚光光斑(独立对象, 说话时亮起, 位于脚下)
+    const spotGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: SPR.MISC.glow, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.07 }));
+    spotGlow.scale.set(h * 0.9, h * 0.2, 1);
+    spotGlow.position.set(x, 0.05, z);
+    scene.add(spotGlow);
 
     const spot = new THREE.SpotLight(0xfff0d8, 0, 18, 0.55, 0.5, 1.1);
     spot.position.set(x + 0.2, 6.8, z + 2.2);
     scene.add(spot);
     scene.add(spot.target);
 
-    // 光柱: apex 在上(灯位), base 在下罩住角色, 顶部亮底部渐隐
+    // 光柱: apex 在上(灯位附近, 渐隐), base 在下(人物脚部, 最亮)
     const cone = new THREE.Mesh(
-      new THREE.ConeGeometry(1.5, 4.2, 16, 1, true),
+      new THREE.ConeGeometry(1.3, 4.7, 16, 1, true),
       new THREE.MeshBasicMaterial({ map: SPR.MISC.cone, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })
     );
-    cone.position.set(x + 0.2, 3.4, z + 0.9);
+    cone.position.set(x + 0.15, 2.6, z + 0.55);
     scene.add(cone);
 
-    const c = { sprite, shadow, spotGlow, glow, spot, cone, cur: new V(x, 0, z), home: new V(x, 0, z), h, key, role, active: true, enterT: 0, talk: 0, pose: 0, poseT: 0, dodge: 0 };
+    const c = { sprite, shadow, spotGlow, spot, cone, cur: new V(x, 0, z), home: new V(x, 0, z), h, key, role, active: true, enterT: 0, talk: 0, pose: 0, poseT: 0, dodge: 0 };
     cast.set(role, c);
     setSprite(role, key, h, opts);
     return c;
@@ -188,7 +180,6 @@ const Stage = (() => {
     const ar = SPR.CHAR[key].width / SPR.CHAR[key].height;
     c.sprite.scale.set(ar * c.h, c.h, 1);
     c.sprite.position.set(c.cur.x, c.h / 2, c.cur.z);
-    if (opts.color) c.glow.material.color.setHex(opts.color);
   }
 
   function exitChar(role, opts = {}) {
@@ -201,8 +192,8 @@ const Stage = (() => {
   function detachChar(role) {
     const c = cast.get(role);
     if (!c) return;
-    scene.remove(c.sprite, c.spot, c.spot.target, c.cone);
-    c.sprite.material.dispose(); c.glow.material.dispose(); c.spotGlow.material.dispose(); c.cone.material.dispose();
+    scene.remove(c.sprite, c.shadow, c.spotGlow, c.spot, c.spot.target, c.cone);
+    c.sprite.material.dispose(); c.shadow.material.dispose(); c.spotGlow.material.dispose(); c.cone.material.dispose();
     cast.delete(role);
   }
 
@@ -212,9 +203,8 @@ const Stage = (() => {
       const is = r === role;
       c.talk = is ? 1 : 0;
       c.sprite.material.color.setHex(is ? 0xffffff : 0x9a9aa4);
-      c.glow.visible = is;
-      c.spot.intensity = is ? 1.9 : 0;
-      c.cone.material.opacity = is ? 0.55 : 0;
+      c.spot.intensity = is ? 1.7 : 0;
+      c.cone.material.opacity = is ? 0.42 : 0;
       if (is) c.dodge = Math.min(c.dodge + 0.001, 0.001);
     }
   }
@@ -322,12 +312,13 @@ const Stage = (() => {
       if (!c.active) c.sprite.material.opacity = Math.max(0, c.sprite.material.opacity - dt * 1.6);
       else if (c.sprite.material.opacity < 1) c.sprite.material.opacity = Math.min(1, c.sprite.material.opacity + dt * 1.6);
       // 光晕与地面光斑脉动(柔和)
-      if (c.glow.visible) c.glow.material.opacity = 0.10 + 0.03 * Math.sin(t * 4 + role.length);
-      c.spotGlow.material.opacity = c.talk ? 0.34 + 0.08 * Math.sin(t * 4 + role.length) : 0.08;
-      // 聚光灯与光柱跟随
+      c.spotGlow.material.opacity = c.talk ? 0.28 + 0.05 * Math.sin(t * 4 + role.length) : 0.07;
+      // 聚光灯/光柱/投影/光斑跟随
       c.spot.position.set(c.cur.x + 0.2, 6.8, c.cur.z + 2.2);
       c.spot.target.position.set(c.cur.x, 0, c.cur.z);
-      c.cone.position.set(c.cur.x + 0.2, 3.4, c.cur.z + 0.9);
+      c.cone.position.set(c.cur.x + 0.15, 2.6, c.cur.z + 0.55);
+      c.shadow.position.set(c.cur.x, 0.03, c.cur.z);
+      c.spotGlow.position.set(c.cur.x, 0.05, c.cur.z);
     }
     // 烟雾
     for (let i = smoke.length - 1; i >= 0; i--) {

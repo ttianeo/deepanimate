@@ -1,6 +1,6 @@
 # 波希米亚丑闻 · A Scandal in Bohemia
 
-模型声明：Deepseek-v4-flash 正式版 ｜ 消耗 Token 101,327,256 ｜ 花费 ￥3.04
+模型声明：Deepseek-v4-flash 0731正式版 ｜ 消耗 Token 115,669,593 ｜ 花费 ￥3.56
 
 [对话记录](SESSION.md)
 
