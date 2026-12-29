@@ -6,7 +6,7 @@
 
 改编自阿瑟·柯南·道尔公有领域短篇小说《波希米亚丑闻》，零外部图片依赖、零构建步骤、完全本地化离线可运行。
 
-[![许可证](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MITNC--1.0-red)](LICENSE)
+[![许可证](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-MITNC--1.1-red)](LICENSE)
 [![渲染引擎](https://img.shields.io/badge/%E6%B8%B2%E6%9F%93%E5%BC%95%E6%93%8E-Three.js%20r160-blue)](#技术实现)
 [![构建方式](https://img.shields.io/badge/%E6%9E%84%E5%BB%BA%E6%96%B9%E5%BC%8F-%E9%9B%B6%E6%9E%84%E5%BB%BA-brightgreen)](#快速开始)
 [![运行方式](https://img.shields.io/badge/%E8%BF%90%E8%A1%8C%E6%96%B9%E5%BC%8F-%E7%A6%BB%E7%BA%BF%E5%8F%AF%E7%94%A8-informational)](#快速开始)
@@ -133,7 +133,7 @@ deepanimate/
 │   └── three.min.js             Three.js r160 本地化脚本
 ├── story.txt                    《波希米亚丑闻》原著文本
 ├── SESSION.md                   项目创作对话记录
-├── LICENSE                      MITNC-1.0 许可证原文
+├── LICENSE                      MITNC-1.1 许可证原文
 └── README.md                    项目说明文档
 ```
 
@@ -196,13 +196,13 @@ flowchart LR
 - 校对中英文台词译文与演出节奏
 - 修复不同浏览器下的渲染或音频兼容性问题
 
-提交修改前，请确保在本地 HTTP 服务器下完整播放四幕与谢幕环节，确认无控制台报错及音画异常。参与贡献即表示你同意将你的原创修改部分一并以 [MITNC-1.0](#许可证) 协议发布。
+提交修改前，请确保在本地 HTTP 服务器下完整播放四幕与谢幕环节，确认无控制台报错及音画异常。参与贡献即表示你同意将你的原创修改部分一并以 [MITNC-1.1](#许可证) 协议发布。
 
 ---
 
 ## 许可证
 
-本项目原创代码与程序化像素美术采用 **[MITNC-1.0](LICENSE)**（`LicenseRef-MITNC-1.0`）许可证，详见 [LICENSE](LICENSE)。第三方资源适用其各自原有协议。
+本项目原创代码与程序化像素美术采用 **[MITNC-1.1](LICENSE)**（`LicenseRef-MITNC-1.1`）许可证，详见 [LICENSE](LICENSE)。第三方资源适用其各自原有协议。
 
 ---
 
@@ -215,4 +215,4 @@ flowchart LR
 | 中文字体 | 缝合怪像素字体 12px（[fonts/FusionPixel12pxZhHans.otf](fonts/FusionPixel12pxZhHans.otf)） | SIL OFL 1.1（见 [OFL-FusionPixel.txt](fonts/OFL-FusionPixel.txt)） |
 | 英文字体 | Press Start 2P（[fonts/PressStart2P.woff2](fonts/PressStart2P.woff2)） | SIL OFL 1.1 |
 | 原著文本 | 阿瑟·柯南·道尔《波希米亚丑闻》（1891，[story.txt](story.txt)） | 公有领域 |
-| 原创代码与像素美术 | 本项目贡献者 | [MITNC-1.0](LICENSE) |
+| 原创代码与像素美术 | 本项目贡献者 | [MITNC-1.1](LICENSE) |
